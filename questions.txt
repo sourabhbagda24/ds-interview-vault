@@ -1,0 +1,64 @@
+## 1. NVIDIA
+### Software Engineer
+#### 2023 Interview Questions
+- What is the difference between process and thread?
+Answer: A process is an instance of a computer program that is being executed. A thread is a segment of a process. A process can have multiple threads, each executing independently within the same process space.
+- Explain virtual memory.
+Answer: Virtual memory is a memory management capability of an operating system that uses hardware and software to allow a computer to compensate for physical memory shortages by temporarily transferring data from random access memory (RAM) to disk storage. This gives the illusion of a much larger memory space.
+- Describe a challenging project you've worked on and how you overcame obstacles.
+Answer: I worked on optimizing a large-scale data processing pipeline. The main challenge was integrating a new machine learning model while maintaining real-time performance. I overcame this by implementing asynchronous processing and parallelizing data ingestion, reducing latency by 30%.
+
+#### 2022 Interview Questions
+- How do you handle deadlocks in operating systems?
+Answer: Deadlocks can be handled using prevention, avoidance, detection, or recovery methods. Prevention involves ensuring at least one of the four necessary conditions (mutual exclusion, hold and wait, no preemption, circular wait) is not met. Avoidance uses algorithms like Banker's to dynamically check for safe states.
+- What is polymorphism in OOP? Give an example.
+Answer: Polymorphism means "many forms." In OOP, it allows objects of different classes to be treated as objects of a common superclass. For example, a base class `Shape` can have derived classes `Circle` and `Rectangle`, and a method `draw()` can be called on a `Shape` object, which will execute the appropriate `draw()` method for `Circle` or `Rectangle`.
+
+### Hardware Engineer
+#### 2023 Interview Questions
+- Explain the concept of pipelining in CPU design.
+Answer: Pipelining is an implementation technique where multiple instructions are overlapped in execution. The CPU is divided into stages (e.g., fetch, decode, execute, memory, write-back), and each stage works on a different instruction simultaneously, increasing throughput.
+- What is cache coherence? How is it maintained?
+Answer: Cache coherence ensures that all processors in a multi-processor system see a consistent view of memory, even when data is cached locally. It's maintained using protocols like snooping or directory-based methods, which invalidate or update copies of data in other caches when one cache modifies a shared block.
+
+## 2. Accenture
+### Data Analyst
+#### 2023 Interview Questions
+- What is the difference between a histogram and a bar chart?
+Answer: A histogram is used for continuous data, showing the distribution of a dataset by grouping data into bins. A bar chart is used for categorical data, comparing discrete categories.
+- How do you handle missing data in a dataset?
+Answer: Missing data can be handled by deletion (listwise, pairwise), imputation (mean, median, mode, regression, k-NN), or advanced methods like multiple imputation. The choice depends on the nature of the data and the extent of missingness.
+
+#### 2022 Interview Questions
+- Explain the concept of A/B testing.
+Answer: A/B testing is a randomized control experiment where two or more versions of a variable (e.g., a webpage layout) are shown to different segments of users to determine which version performs better against a defined metric.
+- What is SQL and its importance in data analysis?
+Answer: SQL (Structured Query Language) is a domain-specific language used for managing and querying relational databases. It's crucial for data analysts to retrieve, manipulate, and analyze data stored in databases efficiently.
+
+## 3. Infosys
+### Systems Engineer
+#### 2023 Interview Questions
+- What are the different types of software testing?
+Answer: Types of software testing include unit testing, integration testing, system testing, acceptance testing, performance testing, security testing, usability testing, and regression testing.
+- Explain the ACID properties in database transactions.
+Answer: ACID stands for Atomicity, Consistency, Isolation, and Durability. These are a set of properties that guarantee valid transactions. Atomicity ensures all or nothing. Consistency ensures data integrity. Isolation ensures concurrent transactions don't interfere. Durability ensures committed transactions are permanent.
+
+#### 2022 Interview Questions
+- What is a primary key and foreign key?
+Answer: A primary key is a column or a set of columns that uniquely identifies each row in a table. A foreign key is a column or a set of columns in one table that refers to the primary key in another table, establishing a link between the two tables.
+- Describe the OSI model.
+Answer: The OSI (Open Systems Interconnection) model is a conceptual framework that standardizes the functions of a telecommunication or computing system into seven layers: Physical, Data Link, Network, Transport, Session, Presentation, and Application.
+
+## 4. Google
+### Software Engineer
+#### 2023 Interview Questions
+- Design a URL shortener.
+Answer: A URL shortener typically involves generating a unique short code for a given long URL, storing the mapping in a database, and redirecting requests from the short URL to the long URL. Considerations include collision handling, custom URLs, and analytics.
+- What is the CAP theorem?
+Answer: The CAP theorem states that a distributed data store can only simultaneously guarantee two out of three properties: Consistency, Availability, and Partition tolerance. In the event of a network partition, one must choose between consistency and availability.
+
+#### 2022 Interview Questions
+- Explain hashing and its applications.
+Answer: Hashing is the process of converting an input of any length into a fixed-size value, called a hash value or hash code. Applications include data integrity checks, password storage, hash tables for efficient data retrieval, and cryptography.
+- How would you implement a distributed cache?
+Answer: A distributed cache can be implemented using various strategies like consistent hashing for data distribution, replication for fault tolerance, and a chosen caching algorithm (e.g., LRU). Technologies like Redis or Memcached are commonly used.

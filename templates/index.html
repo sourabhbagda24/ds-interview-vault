@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS Interview Vault</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --paper: #faf7f2;
+    --parchment: #f0ead8;
+    --gold: #c9965a;
+    --gold-light: #e8c99a;
+    --gold-pale: #f5e9d3;
+    --rust: #8b4513;
+    --slate: #4a5568;
+    --muted: #8a8070;
+    --divider: #ddd5c0;
+    --shadow: rgba(26,20,16,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    display: flex;
+    overflow: hidden;
+  }
+
+  /* ─── SIDEBAR ─── */
+  #sidebar {
+    width: 260px;
+    min-width: 260px;
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #sidebar::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(ellipse at 20% 10%, rgba(201,150,90,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 90%, rgba(139,69,19,0.1) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .sidebar-header {
+    padding: 36px 28px 28px;
+    border-bottom: 1px solid rgba(201,150,90,0.2);
+    position: relative;
+  }
+
+  .sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .logo-icon {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--gold), var(--rust));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+
+  .sidebar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--gold-light);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .sidebar-subtitle {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .sidebar-search {
+    padding: 20px 28px 16px;
+  }
+
+  .search-wrap {
+    position: relative;
+  }
+
+  .search-wrap input {
+    width: 100%;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,150,90,0.25);
+    border-radius: 8px;
+    padding: 10px 14px 10px 36px;
+    color: #e8dcc8;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.2s;
+  }
+
+  .search-wrap input::placeholder { color: rgba(201,150,90,0.4); }
+  .search-wrap input:focus {
+    border-color: rgba(201,150,90,0.6);
+    background: rgba(255,255,255,0.09);
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(201,150,90,0.5);
+    font-size: 13px;
+  }
+
+  .companies-label {
+    padding: 0 28px 10px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(201,150,90,0.45);
+    font-weight: 500;
+  }
+
+  #company-list {
+    list-style: none;
+    padding: 0 16px;
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  #company-list::-webkit-scrollbar { width: 4px; }
+  #company-list::-webkit-scrollbar-track { background: transparent; }
+  #company-list::-webkit-scrollbar-thumb { background: rgba(201,150,90,0.2); border-radius: 2px; }
+
+  #company-list li { margin-bottom: 2px; }
+
+  #company-list a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: rgba(232,220,200,0.7);
+    font-size: 13.5px;
+    font-weight: 400;
+    transition: all 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #company-list a:hover {
+    background: rgba(201,150,90,0.1);
+    color: var(--gold-light);
+  }
+
+  #company-list a.active {
+    background: linear-gradient(90deg, rgba(201,150,90,0.2), rgba(201,150,90,0.08));
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  #company-list a.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    background: var(--gold);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .company-initial {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: rgba(201,150,90,0.15);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+
+  #company-list a.active .company-initial {
+    background: rgba(201,150,90,0.3);
+  }
+
+  .count-badge {
+    margin-left: auto;
+    font-size: 10px;
+    color: rgba(201,150,90,0.4);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ─── MAIN CONTENT ─── */
+  #main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .top-bar {
+    padding: 28px 40px 24px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--divider);
+    display: flex;
+    align-items: flex-end;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .title-area { flex: 1; }
+
+  .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  #content-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+
+  .stats-row {
+    display: flex;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .stat-pill {
+    background: var(--parchment);
+    border: 1px solid var(--divider);
+    border-radius: 40px;
+    padding: 8px 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .stat-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .scroll-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 40px 40px;
+  }
+
+  .scroll-area::-webkit-scrollbar { width: 6px; }
+  .scroll-area::-webkit-scrollbar-track { background: transparent; }
+  .scroll-area::-webkit-scrollbar-thumb { background: var(--divider); border-radius: 3px; }
+
+  /* ─── ROLE SECTION ─── */
+  .role-section {
+    margin-bottom: 32px;
+    animation: fadeSlide 0.35s ease both;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .role-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+  }
+
+  .role-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--ink);
+    color: var(--gold-light);
+    padding: 7px 18px;
+    border-radius: 40px;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .role-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--divider), transparent);
+  }
+
+  /* ─── YEAR SECTION ─── */
+  .year-section {
+    margin-bottom: 24px;
+  }
+
+  .year-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    padding-left: 2px;
+  }
+
+  .year-dot {
+    width: 5px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* ─── QA CARD ─── */
+  .qa-card {
+    background: white;
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .qa-card:hover {
+    box-shadow: 0 4px 20px var(--shadow);
+    border-color: var(--gold-light);
+  }
+
+  .qa-question {
+    padding: 18px 22px 14px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .q-chip {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--gold-pale);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--rust);
+    margin-top: 1px;
+  }
+
+  .q-text {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  .qa-divider {
+    height: 1px;
+    background: var(--divider);
+    margin: 0 22px;
+  }
+
+  .qa-answer {
+    padding: 14px 22px 18px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .a-chip {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: #edf7f0;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2d7a4f;
+    margin-top: 1px;
+  }
+
+  .a-text {
+    font-size: 13.5px;
+    color: var(--slate);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+
+  /* ─── EMPTY STATE ─── */
+  .empty-state {
+    text-align: center;
+    padding: 80px 40px;
+    color: var(--muted);
+  }
+
+  .empty-icon {
+    font-size: 48px;
+    margin-bottom: 18px;
+    opacity: 0.4;
+  }
+
+  .empty-state h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    opacity: 0.5;
+  }
+
+  .empty-state p {
+    font-size: 14px;
+    opacity: 0.6;
+  }
+
+  /* ─── NOISE TEXTURE OVERLAY ─── */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    z-index: 9999;
+  }
+</style>
+</head>
+<body>
+
+<div id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-icon">📚</div>
+      <span class="sidebar-title">Interview Vault</span>
+    </div>
+    <div class="sidebar-subtitle">Data Science Questions</div>
+  </div>
+
+  <div class="sidebar-search">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search-input" placeholder="Filter companies…">
+    </div>
+  </div>
+
+  <div class="companies-label">Companies</div>
+
+  <ul id="company-list"></ul>
+</div>
+
+<div id="main-content">
+  <div class="top-bar">
+    <div class="title-area">
+      <div class="eyebrow">Interview Preparation</div>
+      <h2 id="content-title">Select a Company</h2>
+    </div>
+    <div class="stats-row" id="stats-row" style="display:none">
+      <div class="stat-pill">
+        <span class="stat-num" id="stat-roles">—</span>
+        <span class="stat-label">Roles</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-num" id="stat-qs">—</span>
+        <span class="stat-label">Questions</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-area" id="questions-display">
+    <div class="empty-state">
+      <div class="empty-icon">🗂️</div>
+      <h3>Your Question Bank</h3>
+      <p>Choose a company from the sidebar to explore interview questions.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── SAMPLE DATA (replace with Flask injection: {{ questions_data | tojson }}) ──
+  const allQuestionsData = {
+    "Google": {
+      "Data Scientist": {
+        "2023": [
+          { question: "Explain the difference between L1 and L2 regularization. When would you use each?", answer: "L1 (Lasso) adds the absolute value of coefficients as a penalty, promoting sparsity and feature selection. L2 (Ridge) adds squared coefficients, shrinking all weights but rarely zeroing them. Use L1 when you expect few relevant features; L2 when most features contribute small effects." },
+          { question: "How would you design an A/B test for a new search ranking algorithm?", answer: "Define a primary metric (e.g., NDCG or CTR), randomize users into control/treatment groups ensuring independence, calculate required sample size via power analysis, monitor for novelty effects, and use stratified randomization if traffic segments differ significantly." },
+          { question: "What is the bias-variance tradeoff, and how does it manifest in practice?", answer: "Bias measures how far off predictions are on average (underfitting); variance measures sensitivity to training data fluctuations (overfitting). Complex models lower bias but raise variance. Techniques like cross-validation, regularization, and ensemble methods help find the optimal tradeoff." }
+        ],
+        "2022": [
+          { question: "Describe how you would handle class imbalance in a fraud detection model.", answer: "Approaches include oversampling (SMOTE), undersampling, class-weight adjustments, and using metrics like F1, AUC-PR instead of accuracy. Ensemble methods like balanced random forests are also effective. The choice depends on the degree of imbalance and the cost of false negatives vs. false positives." }
+        ]
+      },
+      "ML Engineer": {
+        "2024": [
+          { question: "Walk me through how you would serve a large language model in production.", answer: "Key considerations: model quantization (INT8/INT4) or distillation to reduce size, serving via vLLM or TGI with continuous batching, load balancing across GPU replicas, request queuing, caching frequent completions, and monitoring latency, throughput, and token cost per request." }
+        ]
+      }
+    },
+    "Meta": {
+      "Data Scientist": {
+        "2024": [
+          { question: "How would you measure the success of a new Facebook feature?", answer: "Identify the primary goal (engagement, retention, revenue). Define guardrail metrics to avoid regressions. Run an A/B test, measuring both short-term (7-day) and long-term metrics. Account for network effects since Facebook interactions are social. Use statistical significance and practical significance thresholds." },
+          { question: "Explain the difference between precision and recall. How do you choose between them?", answer: "Precision = TP/(TP+FP) — of all predicted positives, how many are correct. Recall = TP/(TP+FN) — of all actual positives, how many did we catch. Optimize precision when false positives are costly (spam filters); recall when false negatives are costly (cancer screening)." }
+        ]
+      }
+    },
+    "Amazon": {
+      "Applied Scientist": {
+        "2023": [
+          { question: "How would you build a recommendation system for Amazon's product catalog?", answer: "Start with collaborative filtering (user-item matrix factorization via ALS or SVD). Augment with content-based features (category, price, description embeddings). Use a two-stage approach: candidate generation (ANN search over embeddings) + re-ranking (gradient-boosted model with personalization features). Evaluate offline with NDCG and online with CTR and conversion lift." },
+          { question: "What is the difference between bagging and boosting?", answer: "Bagging (e.g., Random Forest) trains models in parallel on bootstrap samples and averages predictions, reducing variance. Boosting (e.g., XGBoost) trains sequentially, each model correcting the errors of the previous, reducing bias. Bagging is more robust to outliers; boosting often achieves higher accuracy but is prone to overfitting on noisy data." }
+        ]
+      }
+    },
+    "Netflix": {
+      "Data Scientist": {
+        "2024": [
+          { question: "How does Netflix measure the value of its content investments?", answer: "Key metrics include viewership hours, completion rate, and title-level retention uplift. Causal inference methods (difference-in-differences, synthetic control) help isolate the effect of specific titles on subscriber retention and acquisition, which ultimately maps to LTV impact per dollar spent on content." }
+        ],
+        "2023": [
+          { question: "Describe how you'd approach personalization for a global streaming platform.", answer: "Build a multi-arm bandit or contextual bandit system that balances exploration and exploitation per user. Factor in time-of-day, device type, recent watch history, and regional content preferences. Use offline evaluation (replay method) before A/B testing. Ensure cold-start handling for new users via demographic and onboarding signals." }
+        ]
+      }
+    },
+    "Uber": {
+      "Data Scientist": {
+        "2023": [
+          { question: "How would you detect surge pricing anomalies?", answer: "Monitor the ratio of demand (ride requests) to supply (online drivers) in real time. Train an anomaly detection model (Isolation Forest or LSTM-based) on historical supply-demand patterns per geo-region and hour. Flag deviations beyond 2–3 standard deviations. Separate organic surge from system bugs by checking correlated signals like app crashes or payment failures." }
+        ]
+      }
+    }
+  };
+
+  // ── BUILD SIDEBAR ──
+  const companyList = document.getElementById('company-list');
+  const questionsDisplay = document.getElementById('questions-display');
+  const contentTitle = document.getElementById('content-title');
+  const statsRow = document.getElementById('stats-row');
+  const statRoles = document.getElementById('stat-roles');
+  const statQs = document.getElementById('stat-qs');
+  const searchInput = document.getElementById('search-input');
+
+  function countQuestions(companyData) {
+    let total = 0;
+    for (const role in companyData)
+      for (const year in companyData[role])
+        total += companyData[role][year].length;
+    return total;
+  }
+
+  function buildSidebar(filter = '') {
+    companyList.innerHTML = '';
+    Object.keys(allQuestionsData)
+      .filter(name => name.toLowerCase().includes(filter.toLowerCase()))
+      .forEach((name, i) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = '#';
+        a.dataset.company = name;
+
+        const initial = document.createElement('span');
+        initial.className = 'company-initial';
+        initial.textContent = name[0];
+
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = name;
+
+        const badge = document.createElement('span');
+        badge.className = 'count-badge';
+        badge.textContent = countQuestions(allQuestionsData[name]);
+
+        a.append(initial, nameSpan, badge);
+        a.addEventListener('click', e => { e.preventDefault(); displayCompany(name); });
+        li.appendChild(a);
+        companyList.appendChild(li);
+      });
+  }
+
+  function displayCompany(companyName) {
+    // Active state
+    document.querySelectorAll('#company-list a').forEach(a => a.classList.remove('active'));
+    const activeLink = document.querySelector(`#company-list a[data-company="${companyName}"]`);
+    if (activeLink) activeLink.classList.add('active');
+
+    const companyData = allQuestionsData[companyName];
+    if (!companyData) {
+      questionsDisplay.innerHTML = '<div class="empty-state"><div class="empty-icon">🔍</div><h3>Not Found</h3><p>No questions for this company yet.</p></div>';
+      return;
+    }
+
+    // Stats
+    const roles = Object.keys(companyData).length;
+    const total = countQuestions(companyData);
+    contentTitle.textContent = companyName;
+    statsRow.style.display = 'flex';
+    statRoles.textContent = roles;
+    statQs.textContent = total;
+
+    questionsDisplay.innerHTML = '';
+
+    Object.entries(companyData).forEach(([role, yearData], ri) => {
+      const roleSection = document.createElement('div');
+      roleSection.className = 'role-section';
+      roleSection.style.animationDelay = `${ri * 0.07}s`;
+
+      const roleHeader = document.createElement('div');
+      roleHeader.className = 'role-header';
+      roleHeader.innerHTML = `<div class="role-tag">💼 ${role}</div><div class="role-line"></div>`;
+      roleSection.appendChild(roleHeader);
+
+      Object.entries(yearData).sort((a,b) => b[0]-a[0]).forEach(([year, questions]) => {
+        const yearSection = document.createElement('div');
+        yearSection.className = 'year-section';
+        yearSection.innerHTML = `<div class="year-label"><span class="year-dot"></span>${year}</div>`;
+
+        questions.forEach(qa => {
+          const card = document.createElement('div');
+          card.className = 'qa-card';
+          card.innerHTML = `
+            <div class="qa-question">
+              <div class="q-chip">Q</div>
+              <div class="q-text">${qa.question}</div>
+            </div>
+            <div class="qa-divider"></div>
+            <div class="qa-answer">
+              <div class="a-chip">A</div>
+              <div class="a-text">${qa.answer}</div>
+            </div>
+          `;
+          yearSection.appendChild(card);
+        });
+
+        roleSection.appendChild(yearSection);
+      });
+
+      questionsDisplay.appendChild(roleSection);
+    });
+  }
+
+  searchInput.addEventListener('input', () => buildSidebar(searchInput.value));
+
+  buildSidebar();
+
+  // Display first company by default
+  const first = Object.keys(allQuestionsData)[0];
+  if (first) displayCompany(first);
+</script>
+</body>
+</html>
